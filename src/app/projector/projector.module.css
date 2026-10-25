@@ -1,0 +1,93 @@
+/* Big screen: same two colours, everything one step larger so the back row can read it. */
+.screen {
+  --fs-s: 16px;
+  --fs-m: 33px;
+  --fs-l: 44px;
+  font-size: var(--fs-m);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 4) calc(var(--u) * 8);
+  border-bottom: 2px solid var(--fg);
+  min-height: 120px;
+}
+
+.broadcast {
+  font-size: var(--fs-l);
+  padding: calc(var(--u) * 4) calc(var(--u) * 8);
+}
+.huge {
+  font-size: clamp(44px, 4vw, 88px);
+  line-height: 1.2;
+}
+
+.main {
+  padding: calc(var(--u) * 8);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 12);
+  align-items: start;
+}
+.center {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 60dvh;
+}
+.titleBand {
+  padding: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 10);
+}
+
+.board ol {
+  columns: 1;
+}
+.board li {
+  break-inside: avoid;
+}
+/* Many teams: two columns so all of them fit without scrolling. */
+.board ol:has(li:nth-child(13)) {
+  columns: 2;
+  column-gap: calc(var(--u) * 8);
+}
+
+.feed {
+  list-style: none;
+  display: grid;
+  gap: calc(var(--u) * 2);
+  font-size: var(--fs-m);
+}
+
+.panel {
+  display: grid;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 8);
+  font-size: 26px;
+}
+
+.podium {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  align-content: start;
+}
+.place {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 4) calc(var(--u) * 6);
+  border: 2px solid var(--fg);
+}
+.rank {
+  white-space: nowrap;
+  flex-shrink: 0;
+}

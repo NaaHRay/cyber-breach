@@ -1,0 +1,23 @@
+.stack {
+  display: inline-grid;
+  line-height: 1;
+  font-weight: normal;
+}
+/* All four copies share one grid cell, so they sit exactly on top of each other. */
+.layer {
+  grid-area: 1 / 1;
+  /* Layers share metrics, so they wrap at the same points and stay stacked. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fill { font-family: var(--font-barber-fill); color: var(--barber-fill); }
+.outline { font-family: var(--font-barber-outline); color: var(--barber-outline); }
+.right { font-family: var(--font-barber-right); color: var(--barber-right); }
+.shadow { font-family: var(--font-barber-shadow); color: var(--barber-shadow); }
+
+.complete {
+  font-family: var(--font-barber-complete);
+  line-height: 1;
+  font-weight: normal;
+  color: var(--fg);
+}

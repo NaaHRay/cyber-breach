@@ -1,0 +1,53 @@
+.wrap {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+}
+.card {
+  width: min(100%, 480px);
+  display: grid;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 8) calc(var(--u) * 6);
+  border: 2px solid var(--fg);
+  box-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--fg);
+}
+.field {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+.number {
+  font-size: 66px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.number::placeholder,
+.teamName::placeholder {
+  color: var(--line);
+}
+.teamName {
+  font-size: var(--fs-l);
+  text-transform: uppercase;
+}
+.members {
+  border: 0;
+  display: grid;
+  gap: calc(var(--u) * 3);
+}
+.members legend {
+  margin-bottom: calc(var(--u) * 2);
+}
+.error {
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+}
+.back {
+  background: none;
+  border: 0;
+  justify-self: start;
+  cursor: pointer;
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  color: var(--muted);
+}

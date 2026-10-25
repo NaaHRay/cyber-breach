@@ -1,0 +1,115 @@
+.page {
+  min-height: 100dvh;
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  display: grid;
+  gap: calc(var(--u) * 6);
+  align-content: start;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 4);
+}
+.head :global(.btn) {
+  margin-left: auto;
+}
+.banner {
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+}
+
+.add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: calc(var(--u) * 3);
+  align-items: end;
+  padding: calc(var(--u) * 4);
+  border: 2px solid var(--fg);
+}
+.add > p {
+  grid-column: 1 / -1;
+}
+
+.created {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 6);
+  justify-items: start;
+}
+.created button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.bigCode {
+  font-size: 66px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.search {
+  max-width: 480px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: calc(var(--u) * 4);
+}
+.card {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  align-content: start;
+  padding: calc(var(--u) * 4);
+  border: 2px solid var(--fg);
+}
+.card[aria-busy="true"] {
+  opacity: 0.75;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(var(--u) * 2);
+}
+.code {
+  font-size: var(--fs-m);
+  letter-spacing: 0.08em;
+}
+.members {
+  list-style: none;
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+.member {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: calc(var(--u) * 2);
+}
+.member select {
+  width: auto;
+  max-width: 160px;
+}
+.x {
+  background: none;
+  border: 2px solid var(--line);
+  width: 44px;
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+}
+.link {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  justify-self: start;
+}

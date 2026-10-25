@@ -1,0 +1,37 @@
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2) calc(var(--u) * 6);
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  font-size: var(--fs-m);
+}
+.bar:first-child {
+  border-bottom: 2px solid var(--fg);
+}
+.bar:last-child {
+  border-top: 2px solid var(--fg);
+}
+.timer {
+  margin-left: auto;
+}
+/* Phones: drop the title so round, timer and score stay on one line. */
+@media (max-width: 520px) {
+  .title {
+    display: none;
+  }
+}
+.content {
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  overflow-x: hidden;
+}
+.link {
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+}

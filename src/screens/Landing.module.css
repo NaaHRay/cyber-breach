@@ -1,0 +1,51 @@
+.landing {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 7);
+  padding: calc(var(--u) * 6) calc(var(--u) * 4) calc(var(--u) * 10);
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* BOLD ground sits behind the title only, like a painted sign board. */
+.titleBand {
+  padding: clamp(16px, 3vw, 24px) clamp(16px, 4vw, 32px);
+  border: 2px solid var(--cream);
+  max-width: 100%;
+}
+.title {
+  text-align: center;
+  justify-items: center;
+}
+
+.rounds {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+}
+.round {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 6);
+}
+
+/* Pinned to the page's bottom corner (not the viewport), inside the reserved bottom padding, so it never covers text. */
+.status {
+  position: absolute;
+  right: calc(var(--u) * 4);
+  bottom: calc(var(--u) * 3);
+}
+
+/* Projector: bigger body copy so the back row can read it. */
+@media (min-width: 1600px) {
+  .roundName {
+    font-size: var(--fs-l);
+  }
+}

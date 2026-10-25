@@ -1,0 +1,12 @@
+.wrap {
+  display: grid;
+  gap: calc(var(--u) * 10);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  justify-items: center;
+  text-align: center;
+}

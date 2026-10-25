@@ -1,0 +1,143 @@
+/* Two colours only. Lines/fills/hovers use them at lower opacity; text stays >= 75%. */
+:root {
+  --cream: #fdfeeb;
+  --blue: #323bc2;
+
+  --fs-s: 11px; /* labels, captions */
+  --fs-m: 22px; /* body, buttons, inputs, ciphertext */
+  --fs-l: 33px; /* section headings */
+
+  --u: 4px; /* spacing step */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-m);
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+}
+
+/* Modes. --bg/--fg drive everything below; Barber layer colours follow the mode table. */
+.paper,
+body {
+  --bg: var(--cream);
+  --fg: var(--blue);
+}
+.ink {
+  --bg: var(--blue);
+  --fg: var(--cream);
+}
+.paper,
+.ink,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  --barber-fill: var(--fg);
+  --barber-outline: var(--bg);
+  --barber-right: color-mix(in srgb, var(--fg) 70%, transparent);
+  --barber-shadow: color-mix(in srgb, var(--fg) 40%, transparent);
+  --line: color-mix(in srgb, var(--fg) 40%, transparent);
+  --muted: color-mix(in srgb, var(--fg) 75%, transparent);
+}
+/* BOLD palette: landing title only. */
+.bold {
+  background: #1241ad;
+  --barber-fill: #e20d0f;
+  --barber-outline: #d4ddf0;
+  --barber-right: #ffd243;
+  --barber-shadow: #e89e0b;
+}
+
+.label {
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.heading {
+  font-size: var(--fs-l);
+  line-height: 1.33;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Terminal button: hard border, hard pixel offset, no softness. */
+.btn {
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  box-shadow: var(--u) var(--u) 0 var(--fg);
+  padding: var(--u) calc(var(--u) * 4);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+}
+.btn:active {
+  transform: translate(var(--u), var(--u));
+  box-shadow: none;
+}
+.btn:focus-visible,
+.input:focus-visible {
+  outline: 2px dashed var(--fg);
+  outline-offset: 2px;
+}
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.input {
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  padding: var(--u) calc(var(--u) * 2);
+  width: 100%;
+}
+
+/* Game state without traffic-light colours: shape, icon and word. */
+.state-solved {
+  background: var(--fg);
+  color: var(--bg);
+}
+.state-wrong {
+  border: 2px dashed var(--fg);
+  animation: shake 0.3s steps(4);
+}
+.state-locked {
+  background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 8px);
+}
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+}
+@keyframes pulse {
+  50% { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

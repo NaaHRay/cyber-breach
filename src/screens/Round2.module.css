@@ -1,0 +1,126 @@
+.center {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  justify-items: center;
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto;
+  padding-top: calc(var(--u) * 4);
+}
+.rules {
+  text-align: left;
+  display: grid;
+  gap: calc(var(--u) * 2);
+  padding-left: 3ch;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 8);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+.stack {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  align-content: start;
+}
+.head,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 6);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  align-content: start;
+  padding: calc(var(--u) * 5);
+  border: 2px solid var(--fg);
+}
+
+/* Ciphertext: read character by character. */
+.cipher {
+  font-size: var(--fs-l);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  padding: calc(var(--u) * 5);
+  overflow-wrap: anywhere;
+  min-height: 2lh;
+}
+@media (max-width: 520px) {
+  .cipher {
+    font-size: var(--fs-m);
+    padding: calc(var(--u) * 4);
+  }
+}
+.bench {
+  border: 2px dashed var(--fg);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+  padding-bottom: var(--u);
+}
+.steps button {
+  display: grid;
+  text-align: left;
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+}
+.steps button:disabled :global(.label) {
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 4);
+  padding-bottom: var(--u); /* room for the button offset */
+}
+.answer {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+.answer input {
+  text-transform: uppercase;
+}
+.clue {
+  border: 2px dashed var(--fg);
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+}
+.tag {
+  padding: var(--u) calc(var(--u) * 3);
+  border: 2px solid var(--fg);
+}
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  border: 2px solid var(--fg);
+}
