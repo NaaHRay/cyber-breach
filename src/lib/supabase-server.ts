@@ -10,7 +10,9 @@ export function serverSupabase() {
 }
 
 export function isAdmin(req: Request) {
-  const expected = process.env.ADMIN_PASSWORD;
+  // Trimmed: a stray space pasted into the host's env settings must not lock the admin out
+  // (HTTP strips it from the header side anyway).
+  const expected = process.env.ADMIN_PASSWORD?.trim();
   const given = req.headers.get("x-admin-password");
   if (!expected || !given) return false;
   const a = Buffer.from(given);
