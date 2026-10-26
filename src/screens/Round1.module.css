@@ -30,7 +30,7 @@
 .levels {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: calc(var(--u) * 2);
 }
 .levels li {
@@ -53,9 +53,9 @@
   border-style: dashed;
   border-color: var(--line);
 }
-@media (max-width: 520px) {
+@media (max-width: 1200px) {
   .levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -99,6 +99,13 @@
   flex-wrap: wrap;
   gap: calc(var(--u) * 4);
   padding-bottom: var(--u); /* room for the button offset */
+}
+
+.confirm {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  border: 2px solid var(--fg);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
 }
 
 .clue {

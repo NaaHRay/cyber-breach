@@ -16,7 +16,7 @@ export const isPageId = (v: unknown): v is PageId => PAGES.some((p) => p.id === 
 
 // One-line recaps for the waiting room, keyed by round number.
 export const ROUND_INFO: Record<number, { name: string; rules: string }> = {
-  1: { name: "DECODE", rules: "4 levels · decode the ciphertext · free clues · wrong answers cost nothing · faster = more points" },
+  1: { name: "DECODE", rules: "6 levels · decode the ciphertext · free clues (L4–L5 cost 30 pts) · wrong answers cost nothing · faster = more points" },
   2: { name: "FORTRESS", rules: "Build: hide your two secret lines with 1–2 steps (10 min) · Crack: break two rival fortresses (27 min)" },
   3: { name: "THE MOLE", rules: "Spend credits on evidence · find the mole · accuse with your reasons" },
 };
@@ -31,11 +31,13 @@ export type GameState = {
   page: PageId;
   next_round: number; // 1-3, or 0 once every round has started
   paused: boolean;
+  projector_results: boolean; // Results on the projector only; teams stay on `page`
   timer_ends_at: string | null;
   timer_remaining_ms: number;
   timer_duration_ms: number;
   broadcast: string | null;
   round1_started_at: string | null;
+  round1_ends_at: string | null; // the round timer's end while Round 1 runs; every open level closes then
   r2_phase: R2Phase;
   r2_duration_ms: number;
   r2_elapsed_ms: number;

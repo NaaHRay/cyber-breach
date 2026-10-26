@@ -11,7 +11,7 @@ export async function GET() {
   await connection();
   try {
     const d = await loadRound3();
-    const final = d.r3.phase === "reveal" || d.s.page === "results";
+    const final = d.r3.phase === "reveal" || d.s.page === "results" || d.s.projector_results;
     return Response.json({
       board: final ? d.r3.finalBoard : d.r3.board,
       feed: d.r3.phase === "running" ? d.r3.feed.slice(0, 8) : [],

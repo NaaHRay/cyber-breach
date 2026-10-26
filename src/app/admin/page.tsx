@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { AdminTeam } from "@/app/api/admin/teams/route";
-import type { BoardRow } from "@/app/api/round1/route";
-import { Board } from "@/components/Board";
-import { boardRows } from "@/screens/Round1";
+import type { AdminRow, BoardRow } from "@/app/api/round1/route";
 import { AdminLogin } from "@/components/AdminLogin";
 import { Barber } from "@/components/Barber";
 import { parseClock } from "@/lib/clock";
@@ -77,6 +75,7 @@ export default function AdminPanel() {
               >
                 {p.id === state.page ? "▶ " : ""}
                 {i + 1} {p.label}
+                {p.id === "results" && state.projector_results ? " · PROJECTOR" : ""}
               </button>
             </li>
           ))}
@@ -126,9 +125,23 @@ export default function AdminPanel() {
           </p>
         </section>
 
+        {state.projector_results && (
+          <section className={styles.block}>
+            <p className="label">RESULTS · ON THE PROJECTOR ONLY · TEAMS STILL ON {current.label.toUpperCase()}</p>
+            <div className={styles.row}>
+              <button className="btn" disabled={busy} onClick={() => act({ type: "results_all" })}>
+                SHOW ALL · RESULTS ON EVERY SCREEN
+              </button>
+              <button className="btn" disabled={busy} onClick={() => go(state.page)}>
+                HIDE · PROJECTOR BACK TO {current.label.toUpperCase()}
+              </button>
+            </div>
+          </section>
+        )}
+
         <TimerBlock ms={ms} running={running} duration={state.timer_duration_ms} busy={busy} act={act} />
 
-        <Round1Block startedAt={state.round1_started_at} busy={busy} act={act} />
+        <Round1Block startedAt={state.round1_started_at} busy={busy} act={act} call={call} />
 
         <section className={styles.block}>
           <p className="label">GAME</p>
@@ -272,24 +285,33 @@ function TimerBlock({
   );
 }
 
-function Round1Block({ startedAt, busy, act }: { startedAt: string | null; busy: boolean; act: (b: object) => Promise<boolean> }) {
-  const [board, setBoard] = useState<BoardRow[]>([]);
+const R1_CELL = { solved: "✓", open: "▶ OPEN", timeout: "× TIMED OUT", locked: "LOCKED" } as const;
+
+function Round1Block({
+  startedAt,
+  busy,
+  act,
+  call,
+}: {
+  startedAt: string | null;
+  busy: boolean;
+  act: (b: object) => Promise<boolean>;
+  call: ReturnType<typeof useAdmin>["call"];
+}) {
+  const [data, setData] = useState<{ board: BoardRow[]; detail: AdminRow[] }>();
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    const load = () =>
-      fetch("/api/round1", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => alive && d && setBoard(d.board))
-        .catch(() => {});
+    const load = () => call<{ board: BoardRow[]; detail: AdminRow[] }>("/api/round1").then((r) => alive && r.data && setData(r.data));
     queueMicrotask(load);
     const id = setInterval(load, 5000);
     return () => {
       alive = false;
       clearInterval(id);
     };
-  }, [startedAt]);
+  }, [startedAt, call]);
+  const detail = new Map(data?.detail.map((d) => [d.number, d]));
 
   return (
     <section className={styles.block}>
@@ -326,7 +348,43 @@ function Round1Block({ startedAt, busy, act }: { startedAt: string | null; busy:
         )}
       </div>
       {!startedAt && <p className="label">START opens the Round 1 page, opens level 1 for every team and starts a 40:00 timer.</p>}
-      {board.length > 0 && <Board rows={boardRows(board)} />}
+      {!!data?.board.length && (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>TEAM</th>
+                <th>NOW</th>
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <th key={n}>L{n}</th>
+                ))}
+                <th>WRONG</th>
+                <th>TOTAL /600</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.board.map((t, i) => (
+                <tr key={t.number}>
+                  <td>{i + 1}</td>
+                  <td>
+                    {t.number} · {t.name}
+                  </td>
+                  <td>{t.finished ? "DONE" : t.level ? `L${t.level}` : "—"}</td>
+                  {detail.get(t.number)?.levels.map((l, j) => (
+                    <td key={j}>
+                      {l.status === "solved" ? `${R1_CELL.solved} ${l.points}` : R1_CELL[l.status]}
+                      {l.paid && <span className="label">{l.status === "solved" ? " · −30 CLUE" : " · CLUE BOUGHT"}</span>}
+                    </td>
+                  ))}
+                  <td>{t.wrong}</td>
+                  <td>{t.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }

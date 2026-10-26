@@ -16,7 +16,7 @@ const R2_PHASE = { idle: "GET READY", build: "BUILD", crack: "CRACK", wrapup: "W
 export default function Projector() {
   const { state } = useGameState();
   const now = useServerNow();
-  const data = useBoard(state ? `${state.page}${state.r3_phase}` : null);
+  const data = useBoard(state ? `${state.page}${state.r3_phase}${state.projector_results}` : null);
 
   if (!state) return <div className={`ink ${styles.screen}`} />;
 
@@ -56,7 +56,7 @@ export default function Projector() {
         {ranking("RANKING")}
       </div>
     );
-  } else if (state.page === "results") {
+  } else if (state.page === "results" || state.projector_results) {
     const top = data?.board.slice(0, 3) ?? [];
     body = (
       <div className={styles.split}>

@@ -37,7 +37,7 @@ export function Round1({ team, link, startedAt, now, notice }: Props) {
     <Shell
       round="ROUND 1 · DECODE"
       timer={open && <Timer ms={left} running />}
-      score={me?.started ? `${me.total} PTS` : undefined}
+      score={me?.started ? `${me.total}/600 PTS` : undefined}
       team={team.name}
       members={team.members.length}
       link={link}
@@ -52,7 +52,7 @@ export function Round1({ team, link, startedAt, now, notice }: Props) {
   if (!me.started) {
     return shell(
       <div className={styles.intro}>
-        <p className="label">ROUND 1 · 4 NOTES · 40 MIN</p>
+        <p className="label">ROUND 1 · 6 NOTES · 40 MIN</p>
         <Barber as="h1" size="clamp(44px, 9vw, 120px)">
           DECODE
         </Barber>
@@ -81,9 +81,9 @@ export function Round1({ team, link, startedAt, now, notice }: Props) {
 }
 
 const STORY =
-  "Zentra is a tech company with a secret: it has been selling its customers' private data. Sparrow, an employee on the seventh floor, found out and thinks the public should know, so Sparrow plans to tell the world at noon. But a mole inside Zentra leaked Sparrow's name to stop them before then. Sparrow can't send emails, so they leave you coded notes. Decode all four to learn what happened that night.";
+  "Zentra is a tech company with a secret: it has been selling its customers' private data. Sparrow, an employee on the seventh floor, found out and thinks the public should know, so Sparrow plans to tell the world at noon. But a mole inside Zentra leaked Sparrow's name to stop them before then. Sparrow can't send emails, so they leave you coded notes. Decode all six to learn what happened that night.";
 
-const STATUS_TEXT = { solved: "✓ SOLVED", open: "▶ NOW", timeout: "× TIME UP", locked: "LOCKED" } as const;
+const STATUS_TEXT = { solved: "✓ SOLVED", open: "▶ OPEN", timeout: "× TIMED OUT", locked: "LOCKED" } as const;
 
 function Levels({ me }: { me: Me }) {
   return (
@@ -97,6 +97,7 @@ function Levels({ me }: { me: Me }) {
           <span className="label">LEVEL {l.level} · {l.minutes} MIN</span>
           <span>{STATUS_TEXT[l.status]}</span>
           {l.status === "solved" && <span className="label">+{l.points}</span>}
+          {l.cluePrice > 0 && l.clue && <span className="label">−{l.cluePrice} CLUE</span>}
         </li>
       ))}
     </ol>
@@ -107,11 +108,21 @@ type Send = (extra?: object) => Promise<{ error?: string; correct?: boolean }>;
 
 function LevelPanel({ level, left, send }: { level: Me["levels"][number]; left: number; send: Send }) {
   const [answer, setAnswer] = useState("");
-  const [clue, setClue] = useState(false);
+  const [confirmBuy, setConfirmBuy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState(false);
   const [shake, setShake] = useState(false);
   const [error, setError] = useState<string>();
+
+  // Free clue: opened for the whole team. Paid clue: bought once per team (the server rejects a second buy).
+  const openClue = async () => {
+    setBusy(true);
+    const r = await send({ clue: level.level });
+    setBusy(false);
+    setError(r.error);
+    setConfirmBuy(false);
+    if (r.error) send();
+  };
 
   return (
     <section className={styles.panel} aria-label={`Level ${level.level}`}>
@@ -157,18 +168,43 @@ function LevelPanel({ level, left, send }: { level: Me["levels"][number]; left: 
           <button className="btn" disabled={busy || !answer.trim()}>
             {busy ? "CHECKING…" : "SUBMIT"}
           </button>
-          <button type="button" className="btn" disabled={clue} onClick={() => setClue(true)}>
-            {clue ? "CLUE SHOWN" : "CLUE · FREE"}
-          </button>
+          {!level.cluePrice ? (
+            <button type="button" className="btn" disabled={busy || !!level.clue} onClick={openClue}>
+              {level.clue ? "CLUE SHOWN" : "CLUE · FREE"}
+            </button>
+          ) : level.clue ? (
+            <button type="button" className="btn" disabled>
+              ✓ CLUE BOUGHT
+            </button>
+          ) : (
+            !confirmBuy && (
+              <button type="button" className="btn" disabled={busy} onClick={() => setConfirmBuy(true)}>
+                BUY CLUE · {level.cluePrice} PTS
+              </button>
+            )
+          )}
         </div>
+        {confirmBuy && !level.clue && (
+          <div className={styles.confirm} role="alertdialog" aria-label="Buy clue">
+            <p>Buy this clue for {level.cluePrice} points? It is taken off this level&apos;s score when you solve it.</p>
+            <div className={styles.actions}>
+              <button type="button" className="btn" disabled={busy} onClick={openClue}>
+                YES · BUY FOR {level.cluePrice} PTS
+              </button>
+              <button type="button" className="btn" disabled={busy} onClick={() => setConfirmBuy(false)}>
+                NO
+              </button>
+            </div>
+          </div>
+        )}
         <p id="r1-feedback" role="alert" className="label">
           {error ?? (wrong ? "TRY AGAIN · WRONG ANSWERS COST NOTHING" : "")}
         </p>
       </form>
 
-      {clue && (
+      {level.clue && (
         <p className={styles.clue}>
-          <span className="label">CLUE · </span>
+          <span className="label">{level.cluePrice ? `CLUE · BOUGHT · −${level.cluePrice} WHEN SOLVED · ` : "CLUE · "}</span>
           {level.clue}
         </p>
       )}
@@ -179,12 +215,12 @@ function LevelPanel({ level, left, send }: { level: Me["levels"][number]; left: 
 function Done({ me }: { me: Me }) {
   return (
     <section className={styles.panel} aria-live="polite">
-      <p className="label">ALL FOUR NOTES CLOSED</p>
+      <p className="label">ALL SIX NOTES CLOSED</p>
       <Barber as="h1" size="clamp(44px, 8vw, 100px)">
         {"ROUND\nCOMPLETE"}
       </Barber>
       <p className="heading">
-        {me.total} PTS · RANK {me.rank}
+        {me.total}/600 PTS · RANK {me.rank}
       </p>
     </section>
   );
